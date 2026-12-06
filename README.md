@@ -1,6 +1,8 @@
 # Netflix X Linux 🐧
 
-![Transparent red Netflix N](assets/icons/icon.png) **X** · 🐧 **Linux**
+<img src="assets/icons/icon.png" width="64" height="64" alt="Transparent red Netflix N">
+
+[Lire en français ↓](#résumé-français)
 
 Netflix X Linux is an unofficial desktop client for Netflix, based on [u61d/netflix-linux](https://github.com/u61d/netflix-linux). It adds a TV-inspired genre strip, an optional dark glass theme and desktop controls around the Netflix website.
 
