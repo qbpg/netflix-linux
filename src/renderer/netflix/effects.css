@@ -1,0 +1,41 @@
+@supports (backdrop-filter: blur(6px)) {
+  body:not(:has(.watch-video, [data-uia='video-canvas'], video:fullscreen))
+    .pinning-header
+    .main-header {
+    background: linear-gradient(165deg, #30323ba8, #15161ce8) !important;
+    backdrop-filter: blur(6px) !important;
+  }
+}
+
+body:not(:has(.watch-video, [data-uia='video-canvas'], video:fullscreen))
+  .netflix-linux-genre-rail
+  a {
+  background:
+    radial-gradient(ellipse at 30% 0%, var(--genre-sheen, #ffffff0f), transparent 76%),
+    var(--genre-tone);
+  box-shadow:
+    inset 0 1px #ffffff18,
+    0 5px 12px #0003;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(:has(.watch-video, [data-uia='video-canvas'], video:fullscreen))
+    .netflix-linux-genre-rail {
+    scroll-behavior: smooth;
+  }
+
+  body:not(:has(.watch-video, [data-uia='video-canvas'], video:fullscreen))
+    .netflix-linux-genre-rail
+    a {
+    transition:
+      border-color 140ms ease-out,
+      box-shadow 140ms ease-out;
+  }
+
+  body:not(:has(.watch-video, [data-uia='video-canvas'], video:fullscreen))
+    :is(.primary-navigation a, .billboard-links button, .profiles-gate-container .profile-button) {
+    transition:
+      background-color 140ms ease-out,
+      color 140ms ease-out !important;
+  }
+}

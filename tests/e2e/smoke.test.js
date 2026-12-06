@@ -7,6 +7,7 @@ function supportsPlaywrightElectronLaunch() {
   const electronBinary = require('electron');
   const probe = spawnSync(electronBinary, ['--remote-debugging-port=0', '--version'], {
     encoding: 'utf8',
+    timeout: 10000,
   });
 
   const stderr = `${probe.stderr || ''} ${probe.stdout || ''}`.toLowerCase();
@@ -24,9 +25,12 @@ test.describe('Smoke Tests', () => {
   let app;
   let window;
 
-  test.beforeAll(async () => {
+  test.beforeEach(async ({}, testInfo) => {
     app = await electron.launch({
-      args: [path.join(__dirname, '../../src/main/index.js')],
+      args: [
+        path.join(__dirname, '../../src/main/index.js'),
+        `--user-data-dir=${testInfo.outputPath('profile')}`,
+      ],
       env: {
         ...process.env,
         NODE_ENV: 'test',
@@ -37,42 +41,45 @@ test.describe('Smoke Tests', () => {
     await window.waitForLoadState('domcontentloaded');
   });
 
-  test.afterAll(async () => {
+  test.afterEach(async () => {
     if (app) await app.close();
+    app = undefined;
   });
 
   test('should launch and load Netflix', async () => {
-    await window.waitForURL('**/netflix.com/**', { timeout: 30000 });
+    await window.waitForURL(/^https:\/\/(?:www\.)?netflix\.com\//, { timeout: 30000 });
 
     const title = await window.title();
     expect(title).toContain('Netflix');
   });
 
-  test('should open settings window', async () => {
-    await window.keyboard.press('Control+,');
+  async function openSettings() {
+    const opened = app.waitForEvent('window');
+    await app.evaluate(({ Menu, BrowserWindow }) => {
+      const controls = Menu.getApplicationMenu().items.find((item) => item.label === 'Controls');
+      const settings = controls.submenu.items.find((item) => item.label === 'Settings…');
+      settings.click(undefined, BrowserWindow.getAllWindows()[0]);
+    });
+    const settings = await opened;
+    await settings.waitForURL('**/settings/index.html');
+    return settings;
+  }
 
-    const windows = await app.windows();
-    expect(windows.length).toBeGreaterThan(1);
-
-    const settingsWindow = windows.find(w => w.url().includes('settings'));
-    expect(settingsWindow).toBeDefined();
-
-    const heading = await settingsWindow.textContent('h1');
-    expect(heading).toContain('Settings');
+  test('should open settings window', async ({}, testInfo) => {
+    const settingsWindow = await openSettings();
+    expect(await app.windows()).toHaveLength(2);
+    await expect(
+      settingsWindow.getByRole('heading', { name: 'Settings', exact: true })
+    ).toBeVisible();
+    await expect(settingsWindow.getByLabel('Glass theme')).toBeChecked();
+    await settingsWindow.screenshot({ path: testInfo.outputPath('reglages-netflix.png') });
   });
 
   test('should toggle Discord RPC setting', async () => {
-    const windows = await app.windows();
-    const settingsWindow = windows.find(w => w.url().includes('settings'));
-
-    if (settingsWindow) {
-      const checkbox = await settingsWindow.locator('#discordEnabled');
-      const initialState = await checkbox.isChecked();
-
-      await checkbox.click();
-
-      const newState = await checkbox.isChecked();
-      expect(newState).toBe(!initialState);
-    }
+    const settingsWindow = await openSettings();
+    const checkbox = settingsWindow.locator('#discordEnabled');
+    await expect(checkbox).toBeChecked();
+    await checkbox.click();
+    await expect(checkbox).not.toBeChecked();
   });
 });

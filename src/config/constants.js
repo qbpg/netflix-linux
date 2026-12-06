@@ -30,6 +30,7 @@ const TIMINGS = {
 };
 
 module.exports = {
+  APP_NAME: 'Netflix X',
   ASSETS,
   SPEEDS,
   TIMINGS,

@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const { app } = require('electron');
 const { TITLE_SELECTORS, META_SELECTORS } = require('../../config/selectors');
-const { ASSETS } = require('../../config/constants');
+const { APP_NAME, ASSETS } = require('../../config/constants');
 const { isBenignDbusStreamError } = require('../utils/errorFilters');
 const {
   buildMetadata,
@@ -148,7 +148,7 @@ class MprisManager {
     try {
       this.player = Player({
         name: 'netflix-linux',
-        identity: 'Netflix',
+        identity: APP_NAME,
         supportedUriSchemes: ['https'],
         supportedMimeTypes: [],
         supportedInterfaces: ['player'],

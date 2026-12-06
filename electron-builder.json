@@ -1,11 +1,12 @@
 {
   "appId": "com.netflix.linux",
-  "productName": "Netflix",
+  "productName": "Netflix X",
+  "publish": null,
   "electronDownload": {
     "mirror": "https://github.com/castlabs/electron-releases/releases/download/"
   },
   "linux": {
-    "target": ["pacman", "AppImage", "deb"],
+    "target": ["pacman", "deb", "AppImage"],
     "category": "Video;AudioVideo;Player",
     "icon": "assets/icons/icon.png",
     "maintainer": "u61d",
@@ -13,7 +14,7 @@
 
     "desktop": {
       "entry": {
-        "Name": "Netflix",
+        "Name": "Netflix X",
         "Comment": "Watch Netflix on Linux",
         "Keywords": "netflix;streaming;video",
         "StartupWMClass": "netflix-linux"
@@ -23,16 +24,7 @@
   "pacman": {
     "depends": ["gtk3", "nss", "alsa-lib"]
   },
-  "deb": {
-    "depends": ["libgtk-3-0", "libnss3", "libasound2"]
-  },
-  "files": [
-    "src/**/*",
-    "assets/**/*",
-    "package.json",
-    "README.md",
-    "LICENSE"
-  ],
+  "files": ["src/**/*", "assets/**/*", "package.json", "README.md", "LICENSE"],
   "extraResources": [
     {
       "from": "assets/",

@@ -5,6 +5,7 @@ const keybindsHandlers = require('./keybinds');
 const queueHandlers = require('./queue');
 const playbackHandlers = require('./playback');
 const watchPartyHandlers = require('./watchparty');
+const appearanceHandlers = require('./appearance');
 
 function setupIpcHandlers(ctx) {
   settingsHandlers(ctx);
@@ -14,6 +15,7 @@ function setupIpcHandlers(ctx) {
   queueHandlers(ctx);
   playbackHandlers(ctx);
   watchPartyHandlers(ctx);
+  appearanceHandlers(ctx);
 
   ctx.logger.info('All IPC handlers registered');
 }

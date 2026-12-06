@@ -1,7 +1,7 @@
 {
   "name": "netflix-linux",
   "version": "2.3.0",
-  "description": "Unofficial Netflix desktop client for Linux with DRM support",
+  "description": "Netflix X, an unofficial Netflix desktop client for Linux",
   "main": "src/main/index.js",
   "author": "u61d",
   "license": "MIT",
@@ -23,13 +23,13 @@
     "appimage"
   ],
   "scripts": {
-    "start": "electron --no-sandbox --disable-gpu-sandbox .",
+    "start": "electron .",
     "dev": "NODE_ENV=development electron --no-sandbox --disable-gpu-sandbox . --inspect",
-    "build": "electron-builder",
-    "build:linux": "electron-builder --linux",
-    "build:pacman": "electron-builder --linux pacman",
-    "build:appimage": "electron-builder --linux AppImage",
-    "build:deb": "electron-builder --linux deb",
+    "build": "npm run build:linux",
+    "build:linux": "electron-builder --linux --publish never",
+    "build:pacman": "electron-builder --linux pacman --publish never",
+    "build:deb": "electron-builder --linux deb --publish never",
+    "build:appimage": "electron-builder --linux AppImage --publish never",
     "postinstall": "electron-builder install-app-deps",
     "test": "jest",
     "test:watch": "jest --watch",

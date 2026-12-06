@@ -1,5 +1,7 @@
 node_modules/
-package-lock.json
+.netflix-user-data/
+/.codex-attachments/
+/ANALYSE_PROJET_FR.md
 
 dist/
 out/

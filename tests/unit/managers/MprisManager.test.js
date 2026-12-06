@@ -1,3 +1,6 @@
+const path = require('path');
+const { pathToFileURL } = require('url');
+
 function makePlayer() {
   return {
     on: jest.fn(),
@@ -171,7 +174,7 @@ describe('MprisManager', () => {
       expect(mockPlayerFactory).toHaveBeenCalledWith(
         expect.objectContaining({
           name: 'netflix-linux',
-          identity: 'Netflix',
+          identity: 'Netflix X',
           desktopEntry: 'netflix-linux',
         })
       );
@@ -829,7 +832,7 @@ describe('MprisManager', () => {
         await manager.poll();
 
         expect(mockPlayerInstance.metadata['mpris:artUrl']).toBe(
-          'file:///opt/Netflix/resources/assets/icons/icon.png'
+          pathToFileURL(path.resolve('/opt/Netflix/resources/assets/icons/icon.png')).href
         );
       });
 

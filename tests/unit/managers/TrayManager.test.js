@@ -84,7 +84,7 @@ describe('TrayManager', () => {
       manager.setup();
 
       expect(mockTrayConstructor).toHaveBeenCalledTimes(1);
-      expect(mockTrayInstance.setToolTip).toHaveBeenCalledWith('Netflix');
+      expect(mockTrayInstance.setToolTip).toHaveBeenCalledWith('Netflix X');
       expect(mockTrayInstance.setContextMenu).toHaveBeenCalled();
     });
 

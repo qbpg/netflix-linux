@@ -1,5 +1,5 @@
 const { Tray, Menu, nativeImage } = require('electron');
-const { ASSETS } = require('../../config/constants');
+const { APP_NAME, ASSETS } = require('../../config/constants');
 
 class TrayManager {
   constructor(ctx) {
@@ -10,7 +10,7 @@ class TrayManager {
   setup() {
     try {
       this.tray = new Tray(nativeImage.createFromPath(ASSETS.icon));
-      this.tray.setToolTip('Netflix');
+      this.tray.setToolTip(APP_NAME);
       this.update();
       this.ctx.logger.debug('Tray manager initialized');
     } catch (error) {

@@ -133,9 +133,26 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="../../shared/styles/glass.css" />
   </head>
   <body>
     <h1>Settings</h1>
+
+    <section class="section appearance-panel" aria-labelledby="appearanceTitle">
+      <h2 id="appearanceTitle" class="section-title">Netflix appearance</h2>
+      <div class="setting">
+        <label for="netflixGlass">Glass theme</label>
+        <input id="netflixGlass" type="checkbox" disabled />
+      </div>
+      <div class="setting">
+        <label for="reducedEffects">Reduced effects</label>
+        <input id="reducedEffects" type="checkbox" aria-describedby="effectsHint" disabled />
+      </div>
+      <p class="appearance-hint" id="effectsHint">
+        Keep the dark theme with solid surfaces and less motion.
+      </p>
+      <p class="appearance-status" id="appearanceStatus" role="status"></p>
+    </section>
 
     <div class="section">
       <div class="section-title">Integrations & Notifications</div>

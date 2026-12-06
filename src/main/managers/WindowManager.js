@@ -1,6 +1,7 @@
 const { BrowserWindow, session } = require('electron');
 const path = require('path');
-const { ASSETS } = require('../../config/constants');
+const { APP_NAME, ASSETS } = require('../../config/constants');
+const { NetflixTheme, getPreferences } = require('../services/NetflixTheme');
 
 class WindowManager {
   constructor(ctx) {
@@ -43,7 +44,7 @@ class WindowManager {
       minWidth: 960,
       minHeight: 540,
       backgroundColor: '#000000',
-      title: `Netflix - ${currentProfile.name}`,
+      title: APP_NAME,
       icon: ASSETS.icon,
       autoHideMenuBar: true,
       frame: !store.get('borderless', false),
@@ -64,10 +65,15 @@ class WindowManager {
     });
 
     this.configureSession(sessionPartition);
+    win.on('page-title-updated', (event) => event.preventDefault());
 
     this.setUserAgent(win);
 
     this.trackWindowState(win, 'main');
+    this.netflixTheme = new NetflixTheme(this.ctx, win.webContents);
+    win.once('closed', () => {
+      if (this.windows.get('main') === win) this.netflixTheme = null;
+    });
 
     win.once('ready-to-show', () => {
       win.show();
@@ -80,11 +86,11 @@ class WindowManager {
     win.loadURL(url);
 
     win.webContents.once('did-finish-load', () => {
-      logger.info(`Loaded profile "${currentProfile.name}" at ${url}`);
+      logger.info(`Loaded profile "${currentProfile.name}"`);
     });
 
-    win.webContents.on('did-fail-load', (event, errorCode, errorDescription, validatedURL) => {
-      logger.error('Main window failed to load', { errorCode, errorDescription, validatedURL });
+    win.webContents.on('did-fail-load', (event, errorCode, errorDescription) => {
+      logger.error('Main window failed to load', { errorCode, errorDescription });
     });
 
     const maybeAutoPause = (reason) => {
@@ -335,9 +341,12 @@ class WindowManager {
       if (!url.startsWith('file://')) return;
       const uiTheme = this.ctx.store.get('uiTheme', 'netflix-red');
       const compactMode = this.ctx.store.get('compactMode', false);
+      const { enabled, reducedEffects } = getPreferences(this.ctx.store);
       const script = `
         (function() {
           document.documentElement.setAttribute('data-theme', ${JSON.stringify(uiTheme)});
+          document.documentElement.toggleAttribute('data-netflix-glass', ${enabled});
+          document.documentElement.toggleAttribute('data-reduced-effects', ${reducedEffects});
           if (document.body) {
             document.body.classList.toggle('compact-mode', ${Boolean(compactMode)});
           }
@@ -350,7 +359,14 @@ class WindowManager {
   }
 
   applyAppearanceToAllWindows() {
-    this.windows.forEach((win) => this.applyWindowAppearance(win));
+    this.windows.forEach((win, name) => {
+      if (name !== 'main') this.applyWindowAppearance(win);
+    });
+  }
+
+  refreshNetflixAppearance() {
+    this.applyAppearanceToAllWindows();
+    return this.netflixTheme?.refresh();
   }
 
   cleanup() {

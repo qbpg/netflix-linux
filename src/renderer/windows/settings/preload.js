@@ -3,6 +3,8 @@ const { contextBridge, ipcRenderer } = require('electron');
 try {
   contextBridge.exposeInMainWorld('settingsAPI', {
     getSettings: () => ipcRenderer.invoke('get-settings'),
+    getAppearance: () => ipcRenderer.invoke('appearance:get'),
+    setAppearance: (preferences) => ipcRenderer.invoke('appearance:set', preferences),
     updateSettings: (updates) => ipcRenderer.invoke('update-settings', updates),
     chooseScreenshotDir: () => ipcRenderer.invoke('choose-screenshot-dir'),
     validateSetting: (key, value) => ipcRenderer.invoke('validate-setting', key, value),

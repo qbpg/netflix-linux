@@ -1,4 +1,4 @@
-const { app, BrowserWindow, dialog } = require('electron');
+const { app, BrowserWindow, components, dialog } = require('electron');
 const AppContext = require('./AppContext');
 const WindowManager = require('./managers/WindowManager');
 const RpcManager = require('./managers/RpcManager');
@@ -15,6 +15,7 @@ const PlaybackService = require('./services/PlaybackService');
 const WatchHistoryService = require('./services/WatchHistoryService');
 const SubtitleStyleService = require('./services/SubtitleStyleService');
 const WatchPartyService = require('./services/WatchPartyService');
+const initializeWidevine = require('./services/Widevine');
 
 if (process.platform === 'linux') {
   app.commandLine.appendSwitch('no-sandbox');
@@ -138,18 +139,7 @@ async function initializeApp() {
 
   const runtimeSafety = configureCrashRecovery();
 
-  if (app.components && typeof app.components.whenReady === 'function') {
-    try {
-      await app.components.whenReady();
-      ctx.logger.info('Widevine CDM components loaded');
-      await waitForCdmReady();
-      ctx.logger.info('Widevine CDM ready');
-    } catch (error) {
-      ctx.logger.error('CDM initialization failed:', error);
-    }
-  } else {
-    ctx.logger.warn('Widevine components not available');
-  }
+  await initializeWidevine(components, ctx.logger);
 
   const windowManager = new WindowManager(ctx);
   const rpcManager = new RpcManager(ctx);
@@ -234,20 +224,6 @@ async function initializeApp() {
       ctx.setMainWindow(win);
     }
   });
-}
-
-async function waitForCdmReady(maxAttempts = 10) {
-  for (let i = 0; i < maxAttempts; i++) {
-    try {
-      const components = app.components;
-      if (components && components.status && components.status() === 'ready') {
-        return;
-      }
-    } catch (error) {
-      // ignore
-    }
-    await new Promise((resolve) => setTimeout(resolve, 300));
-  }
 }
 
 app.whenReady().then(initializeApp);

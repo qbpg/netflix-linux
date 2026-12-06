@@ -42,6 +42,36 @@ function hideStatus() {
   el.textContent = '';
 }
 
+function renderAppearance(preferences) {
+  setChecked('netflixGlass', preferences.enabled);
+  setChecked('reducedEffects', preferences.reducedEffects);
+  $('netflixGlass').disabled = false;
+  $('reducedEffects').disabled = !preferences.enabled;
+}
+
+async function saveAppearance() {
+  const enabled = $('netflixGlass');
+  const reduced = $('reducedEffects');
+  enabled.disabled = reduced.disabled = true;
+  try {
+    renderAppearance(
+      await window.settingsAPI.setAppearance({
+        enabled: enabled.checked,
+        reducedEffects: reduced.checked,
+      })
+    );
+    $('appearanceStatus').textContent = 'Appearance saved.';
+  } catch {
+    renderAppearance(
+      await window.settingsAPI.getAppearance().catch(() => ({
+        enabled: enabled.checked,
+        reducedEffects: reduced.checked,
+      }))
+    );
+    $('appearanceStatus').textContent = 'Could not save appearance.';
+  }
+}
+
 function formatSelectorHealth(result) {
   if (!result) return 'No diagnostics returned.';
   if (result.error) return `Error: ${result.error}`;
@@ -466,6 +496,14 @@ function bindEvents() {
   $('screenshotFormat').addEventListener('change', updateScreenshotQualityVisibility);
   $('screenshotQuality').addEventListener('input', updateScreenshotQualityVisibility);
   $('saveBtn').addEventListener('click', saveSettings);
+  $('netflixGlass').addEventListener('change', saveAppearance);
+  $('reducedEffects').addEventListener('change', saveAppearance);
+  window.settingsAPI
+    .getAppearance()
+    .then(renderAppearance)
+    .catch(() => {
+      $('appearanceStatus').textContent = 'Appearance controls unavailable.';
+    });
   $('cancelBtn').addEventListener('click', () => window.close());
   $('exportBtn').addEventListener('click', exportSettings);
   $('importBtn').addEventListener('click', importSettings);

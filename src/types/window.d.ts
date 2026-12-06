@@ -1,6 +1,5 @@
 declare global {
   interface Window {
-    
     electronAPI?: {
       showStats: () => void;
       showWatchHistory: () => void;
@@ -12,6 +11,8 @@ declare global {
 
     settingsAPI?: {
       getSettings: () => Promise<Partial<AppSettings>>;
+      getAppearance: () => Promise<NetflixAppearance>;
+      setAppearance: (preferences: NetflixAppearance) => Promise<NetflixAppearance>;
       updateSettings: (updates: Partial<AppSettings>) => Promise<boolean>;
       chooseScreenshotDir: () => Promise<string | null>;
       validateSetting: (key: string, value: any) => Promise<ValidationResult>;
@@ -57,5 +58,9 @@ declare global {
       playNext: (targetId?: string) => Promise<QueueItem | null>;
     };
   }
+}
+interface NetflixAppearance {
+  enabled: boolean;
+  reducedEffects: boolean;
 }
 export {};
