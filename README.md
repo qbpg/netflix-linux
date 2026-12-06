@@ -1,8 +1,11 @@
-# Netflix X Linux 🐧
-
-<img src="assets/icons/icon.png" width="64" height="64" alt="Transparent red Netflix N">
-
-[Lire en français ↓](#résumé-français)
+<p align="center">
+  <br>
+  <img align="middle" src="assets/icons/icon.png" width="84" height="84" alt="Netflix N">
+  &emsp;<strong>×</strong>&emsp;
+  <img align="middle" src="assets/icons/tux.png" width="71" height="84" alt="Tux, the Linux mascot">
+  <br><br>
+  <a href="#résumé-français">Lire en français ↓</a>
+</p>
 
 Netflix X Linux is an unofficial desktop client for Netflix, based on [u61d/netflix-linux](https://github.com/u61d/netflix-linux). It adds a TV-inspired genre strip, an optional dark glass theme and desktop controls around the Netflix website.
 
@@ -48,3 +51,5 @@ npm.cmd start -- "--user-data-dir=$PWD\.netflix-user-data"
 ## License
 
 [MIT](LICENSE). Original project copyright © 2025 u61d. Netflix X is an independent project with no affiliation with Netflix. The Netflix name and N mark belong to their respective owner.
+
+[Tux artwork](https://commons.wikimedia.org/wiki/File:Tux.png) by Larry Ewing (lewing@isc.tamu.edu), created with The GIMP and reused with attribution.
