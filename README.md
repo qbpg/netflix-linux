@@ -17,6 +17,12 @@ Netflix X Linux is an unofficial desktop client for Netflix, based on [u61d/netf
 
 ### Linux packages
 
+After a successful [Linux build on GitHub Actions](https://github.com/qbpg/netflix-linux/actions/workflows/build.yml), sign in and download the artifact for your system. Extract the ZIP before installing the package.
+
+- **arch-cachyos** contains the Pacman package for both Arch Linux and CachyOS.
+- **debian-ubuntu** contains the DEB package.
+- **linux-appimage** contains the AppImage for compatible Linux distributions.
+
 | System                               | Build command            | Status                                                           |
 | ------------------------------------ | ------------------------ | ---------------------------------------------------------------- |
 | Arch Linux and CachyOS               | `npm run build:pacman`   | Pacman target configured. Installation and playback untested.    |
