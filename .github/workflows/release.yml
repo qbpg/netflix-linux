@@ -1,34 +1,74 @@
-name: Build Release
+name: Publish built Linux packages
 
 on:
-  release:
-    types: [published]
+  workflow_dispatch:
+    inputs:
+      build_run:
+        description: Successful Linux build run ID
+        required: true
+        type: string
+      build_sha:
+        description: Full commit SHA from the build
+        required: true
+        type: string
+      tag:
+        description: Release tag
+        required: true
+        type: string
+      notes:
+        description: Release notes in Markdown
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
-    
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BUILD_RUN: ${{ inputs.build_run }}
+      BUILD_SHA: ${{ inputs.build_sha }}
+      RELEASE_TAG: ${{ inputs.tag }}
+      RELEASE_NOTES: ${{ inputs.notes }}
     steps:
-      - uses: actions/checkout@v4
-      
-      - uses: actions/setup-node@v4
+      - name: Verify the source build
+        run: |
+          [[ "$BUILD_RUN" =~ ^[0-9]+$ ]]
+          [[ "$BUILD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$RELEASE_TAG" =~ ^v[0-9][0-9A-Za-z.-]*$ ]]
+          [[ "$(gh run view "$BUILD_RUN" --json conclusion,headSha,workflowName --jq '.conclusion + " " + .headSha + " " + .workflowName')" == "success $BUILD_SHA Linux checks and packages" ]]
+
+      - name: Fetch compiled packages
+        uses: actions/download-artifact@v4
         with:
-          node-version: '18'
-      
-      - name: Install dependencies
-        run: npm ci
-      
-      - name: Build packages
-        run: npm run build
-        env:
-          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
-      
-      - name: Upload release assets
-        uses: softprops/action-gh-release@v1
-        with:
-          files: |
-            dist/*.AppImage
-            dist/*.deb
-            dist/*.pacman
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.build_run }}
+          pattern: '{arch-cachyos,debian-ubuntu,linux-appimage}'
+          path: packages
+
+      - name: Attach packages to a draft and publish
+        shell: bash
+        run: |
+          shopt -s nullglob
+          pacman=(packages/arch-cachyos/*.pacman)
+          deb=(packages/debian-ubuntu/*.deb)
+          image=(packages/linux-appimage/*.AppImage)
+          [[ ${#pacman[@]} -eq 1 && ${#deb[@]} -eq 1 && ${#image[@]} -eq 1 ]]
+          version="${RELEASE_TAG#v}"
+          version="${version%%-netflix-x.*}"
+          [[ "$(basename "${pacman[0]}")" == "netflix-linux-$version.pacman" ]]
+          [[ "$(basename "${deb[0]}")" == "netflix-linux_${version}_amd64.deb" ]]
+          appimage="$RUNNER_TEMP/Netflix-X-$version-x86_64.AppImage"
+          cp -- "${image[0]}" "$appimage"
+          printf "%s\n" "$RELEASE_NOTES" > "$RUNNER_TEMP/release-notes.md"
+          gh release create "$RELEASE_TAG" --draft --target "$BUILD_SHA" --title "Netflix X · $version" --notes-file "$RUNNER_TEMP/release-notes.md" "${pacman[0]}" "${deb[0]}" "$appimage"
+          for asset in "${pacman[0]}" "${deb[0]}" "$appimage"; do
+            name="$(basename "$asset")"
+            size="$(stat -c %s "$asset")"
+            gh release view "$RELEASE_TAG" --json assets | jq -e --arg name "$name" --argjson size "$size" 'any(.assets[]; .name == $name and .size == $size and .state == "uploaded")'
+          done
+          gh release edit "$RELEASE_TAG" --draft=false --latest
