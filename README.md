@@ -15,19 +15,25 @@ Netflix X Linux is an unofficial desktop client for Netflix, based on [u61d/netf
 - Toggle the theme or enable **Reduced effects** under **Controls → Settings**. Desktop features include media shortcuts, MPRIS on Linux, and a local watch queue and history.
 - Sign in directly through the Netflix website in the app. A Netflix subscription is required for playback.
 
-### Linux packages
+### Download and install on Linux
 
-After a successful [Linux build on GitHub Actions](https://github.com/qbpg/netflix-linux/actions/workflows/build.yml), sign in and download the artifact for your system. Extract the ZIP before installing the package.
+Download the x86-64 file for your system. Open a terminal in the download folder and run the matching command.
 
-- **arch-cachyos** contains the Pacman package for both Arch Linux and CachyOS.
-- **debian-ubuntu** contains the DEB package.
-- **linux-appimage** contains the AppImage for compatible Linux distributions.
+| System                                                                                  | Download                          | Install or run                                                                    |
+| --------------------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------- |
+| <img src="docs/distro-icons/cachyos.svg" alt="" width="18"> CachyOS                     | [Pacman package][pacman-download] | `sudo pacman -U ./netflix-linux-2.3.0.pacman`                                     |
+| <img src="docs/distro-icons/archlinux.svg" alt="" width="18"> Arch Linux                | [Pacman package][pacman-download] | `sudo pacman -U ./netflix-linux-2.3.0.pacman`                                     |
+| <img src="docs/distro-icons/debian.svg" alt="" width="18"> Debian                       | [DEB package][deb-download]       | `sudo apt install ./netflix-linux_2.3.0_amd64.deb`                                |
+| <img src="docs/distro-icons/ubuntu.svg" alt="" width="18"> Ubuntu                       | [DEB package][deb-download]       | `sudo apt install ./netflix-linux_2.3.0_amd64.deb`                                |
+| <img src="assets/icons/tux.png" alt="" width="16"> Other compatible Linux distributions | [AppImage][appimage-download]     | `chmod +x ./Netflix-X-2.3.0-x86_64.AppImage && ./Netflix-X-2.3.0-x86_64.AppImage` |
 
-| System                               | Build command            | Status                                                           |
-| ------------------------------------ | ------------------------ | ---------------------------------------------------------------- |
-| Arch Linux and CachyOS               | `npm run build:pacman`   | Pacman target configured. Installation and playback untested.    |
-| Debian and Ubuntu                    | `npm run build:deb`      | DEB target configured. Installation and playback untested.       |
-| Other compatible Linux distributions | `npm run build:appimage` | AppImage target configured. Distribution compatibility untested. |
+[pacman-download]: https://github.com/qbpg/netflix-linux/releases/download/v2.3.0-netflix-x.1/netflix-linux-2.3.0.pacman
+[deb-download]: https://github.com/qbpg/netflix-linux/releases/download/v2.3.0-netflix-x.1/netflix-linux_2.3.0_amd64.deb
+[appimage-download]: https://github.com/qbpg/netflix-linux/releases/download/v2.3.0-netflix-x.1/Netflix-X-2.3.0-x86_64.AppImage
+
+After installing a Pacman or DEB package, open **Netflix X** from your application menu or run `netflix-linux`.
+
+### Build from source
 
 Build on Linux with Git, Node.js 22 and npm. The packages are written to `dist/`. [electron-builder Linux targets](https://www.electron.build/v26/docs/targets/)
 
@@ -36,9 +42,7 @@ npm ci
 npm run build:linux
 ```
 
-On Arch, install the `.pacman` file with `sudo pacman -U ./dist/<package>.pacman`. On Debian or Ubuntu, install the `.deb` with `sudo apt install ./dist/<package>.deb`. Replace `<package>` with the generated file name. For an AppImage, make the file executable and run it from your desktop session.
-
-Windows was used for development and UI checks. Linux packages, Wayland/X11 behavior and protected playback still need testing. Electron uses the Castlabs build with Widevine support. Netflix playback and HD or 4K resolution have not been verified.
+Windows was used for development and UI checks. GitHub Actions built the Linux packages. Installation, Wayland/X11 behavior and protected playback still need testing on Linux. Electron uses the Castlabs build with Widevine support. Netflix playback and HD or 4K resolution have not been verified.
 
 ## Résumé français
 
@@ -59,3 +63,5 @@ npm.cmd start -- "--user-data-dir=$PWD\.netflix-user-data"
 [MIT](LICENSE). Original project copyright © 2025 u61d. Netflix X is an independent project with no affiliation with Netflix. The Netflix name and N mark belong to their respective owner.
 
 [Tux artwork](https://commons.wikimedia.org/wiki/File:Tux.png) by Larry Ewing (lewing@isc.tamu.edu), created with The GIMP and reused with attribution.
+
+Distribution icons are from [Simple Icons](https://github.com/simple-icons/simple-icons). Their trademarks belong to their respective owners.
