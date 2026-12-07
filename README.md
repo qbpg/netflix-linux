@@ -23,15 +23,15 @@ Download the x86-64 file for your system. Open a terminal in the download folder
 
 | System                                                                                  | Download                          | Install or run                                                                    |
 | --------------------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------- |
-| <img src="docs/distro-icons/cachyos.svg" alt="" width="18"> CachyOS                     | [Pacman package][pacman-download] | `sudo pacman -U ./netflix-linux-2.3.0.pacman`                                     |
-| <img src="docs/distro-icons/archlinux.svg" alt="" width="18"> Arch Linux                | [Pacman package][pacman-download] | `sudo pacman -U ./netflix-linux-2.3.0.pacman`                                     |
-| <img src="docs/distro-icons/debian.svg" alt="" width="18"> Debian                       | [DEB package][deb-download]       | `sudo apt install ./netflix-linux_2.3.0_amd64.deb`                                |
-| <img src="docs/distro-icons/ubuntu.svg" alt="" width="18"> Ubuntu                       | [DEB package][deb-download]       | `sudo apt install ./netflix-linux_2.3.0_amd64.deb`                                |
-| <img src="assets/icons/tux.png" alt="" width="16"> Other compatible Linux distributions | [AppImage][appimage-download]     | `chmod +x ./Netflix-X-2.3.0-x86_64.AppImage && ./Netflix-X-2.3.0-x86_64.AppImage` |
+| <img src="docs/distro-icons/cachyos.svg" alt="" width="18"> CachyOS                     | [Pacman package][pacman-download] | `sudo pacman -U ./netflix-linux-2.3.1.pacman`                                     |
+| <img src="docs/distro-icons/archlinux.svg" alt="" width="18"> Arch Linux                | [Pacman package][pacman-download] | `sudo pacman -U ./netflix-linux-2.3.1.pacman`                                     |
+| <img src="docs/distro-icons/debian.svg" alt="" width="18"> Debian                       | [DEB package][deb-download]       | `sudo apt install ./netflix-linux_2.3.1_amd64.deb`                                |
+| <img src="docs/distro-icons/ubuntu.svg" alt="" width="18"> Ubuntu                       | [DEB package][deb-download]       | `sudo apt install ./netflix-linux_2.3.1_amd64.deb`                                |
+| <img src="assets/icons/tux.png" alt="" width="16"> Other compatible Linux distributions | [AppImage][appimage-download]     | `chmod +x ./Netflix-X-2.3.1-x86_64.AppImage && ./Netflix-X-2.3.1-x86_64.AppImage` |
 
-[pacman-download]: https://github.com/qbpg/netflix-linux/releases/download/v2.3.0-netflix-x.1/netflix-linux-2.3.0.pacman
-[deb-download]: https://github.com/qbpg/netflix-linux/releases/download/v2.3.0-netflix-x.1/netflix-linux_2.3.0_amd64.deb
-[appimage-download]: https://github.com/qbpg/netflix-linux/releases/download/v2.3.0-netflix-x.1/Netflix-X-2.3.0-x86_64.AppImage
+[pacman-download]: https://github.com/qbpg/netflix-linux/releases/download/v2.3.1-netflix-x.1/netflix-linux-2.3.1.pacman
+[deb-download]: https://github.com/qbpg/netflix-linux/releases/download/v2.3.1-netflix-x.1/netflix-linux_2.3.1_amd64.deb
+[appimage-download]: https://github.com/qbpg/netflix-linux/releases/download/v2.3.1-netflix-x.1/Netflix-X-2.3.1-x86_64.AppImage
 
 After installing a Pacman or DEB package, open **Netflix X** from your application menu or run `netflix-linux`.
 
