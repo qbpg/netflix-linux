@@ -42,9 +42,16 @@ test('persists and reverses the glass theme on an offline catalog fixture', asyn
     await catalog.evaluate(() => history.pushState(null, '', '/browse'));
     await expect(genreNav).toHaveCount(1);
 
+    await catalog.evaluate(() => {
+      const mount = document.getElementById('appMountPoint');
+      mount.outerHTML =
+        '<div id="appMountPoint"><main><section><h2>Suggestions</h2></section></main></div>';
+    });
+    await expect(genreNav.getByRole('link')).toHaveCount(9);
+
     await settings.getByLabel('Glass theme').uncheck();
     await expect(header).toHaveCSS('border-radius', '0px');
-    await expect(genreNav).toHaveCount(0);
+    await expect(genreNav.getByRole('link')).toHaveCount(9);
     await app.close();
     app = await electron.launch({ args });
 

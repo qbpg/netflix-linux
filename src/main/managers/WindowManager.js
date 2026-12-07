@@ -1,6 +1,7 @@
 const { BrowserWindow, session } = require('electron');
 const path = require('path');
 const { APP_NAME, ASSETS } = require('../../config/constants');
+const { attachNetflixGenres } = require('../services/NetflixGenres');
 const { NetflixTheme, getPreferences } = require('../services/NetflixTheme');
 
 class WindowManager {
@@ -70,6 +71,7 @@ class WindowManager {
     this.setUserAgent(win);
 
     this.trackWindowState(win, 'main');
+    attachNetflixGenres(win.webContents, logger);
     this.netflixTheme = new NetflixTheme(this.ctx, win.webContents);
     win.once('closed', () => {
       if (this.windows.get('main') === win) this.netflixTheme = null;

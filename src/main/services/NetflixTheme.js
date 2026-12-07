@@ -1,12 +1,9 @@
 const fs = require('fs');
 const path = require('path');
-const { GENRES, updateGenres } = require('../../renderer/netflix/genres');
 
 const ORIGINS = new Set(['https://www.netflix.com', 'https://netflix.com']);
 const CATALOG_PATH =
   /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:browse|search|title|profiles|ManageProfiles)(?:\/|$)/i;
-const HOME_PATH = /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?browse\/?$/i;
-const GENRE_WORLD = 1010;
 const PREFERENCE_KEY = 'netflixAppearance';
 
 function isThemePage(value) {
@@ -33,7 +30,6 @@ class NetflixTheme {
     this.ctx = ctx;
     this.contents = contents;
     this.current = null;
-    this.showGenres = false;
     this.document = null;
     this.pending = Promise.resolve();
     this.refreshRequested = false;
@@ -43,7 +39,6 @@ class NetflixTheme {
     contents.on('did-navigate', () => {
       this.document = null;
       this.current = null;
-      this.showGenres = false;
     });
     contents.on('dom-ready', () => {
       this.document = {};
@@ -97,16 +92,6 @@ class NetflixTheme {
     if (!document || this.contents.isDestroyed()) return;
 
     const mode = this.desiredStyle();
-    const showGenres = Boolean(mode && HOME_PATH.test(new URL(this.contents.getURL()).pathname));
-    if (showGenres !== this.showGenres) {
-      await this.contents.executeJavaScriptInIsolatedWorld(GENRE_WORLD, [
-        {
-          code: `(${updateGenres})(${showGenres}, ${JSON.stringify(GENRES)})`,
-        },
-      ]);
-      if (document !== this.document) return;
-      this.showGenres = showGenres;
-    }
     if ((this.current?.mode ?? null) === mode) return;
 
     if (this.current) {
