@@ -9,6 +9,8 @@
 
 Netflix X Linux is an unofficial desktop client for Netflix, based on [u61d/netflix-linux](https://github.com/u61d/netflix-linux). It adds a TV-inspired genre strip, an optional dark glass theme and desktop controls around the Netflix website.
 
+This edition was developed by [qbpg](https://github.com/qbpg).
+
 ## English summary
 
 - Browse nine genres from the home page. Each tile has its own typography and opens the corresponding Netflix category.
@@ -47,6 +49,8 @@ Windows was used for development and UI checks. GitHub Actions built the Linux p
 ## Résumé français
 
 Netflix X est un client non officiel pour Linux. Il ajoute un thème sombre et une rangée de genres inspirée des interfaces TV, avec une typographie différente pour chaque tuile. Le mode **Effets réduits** est accessible dans les réglages.
+
+Cette version est développée par [qbpg](https://github.com/qbpg).
 
 La compilation prévoit un paquet Pacman pour Arch et CachyOS, un `.deb` pour Debian et Ubuntu, et une AppImage. Ces paquets restent à tester sur Linux. Windows a servi aux vérifications de l’interface.
 
